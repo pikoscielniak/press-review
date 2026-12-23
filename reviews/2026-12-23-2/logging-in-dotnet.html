@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logging in .NET: Stop Logging Like It’s 2015</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 23 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#7a3fc4"/><circle cx="130" cy="100" r="52" fill="#f6ecff"/><path d="M0 360C80 180 190 300 280 190S470 40 600 130V360Z" fill="#b98cf0"/><path d="M0 360C120 270 210 350 320 270S500 180 600 240V360Z" fill="#5fe0c0"/></svg>
+<div><h1 lang="en">Logging in .NET: Stop Logging Like It’s 2015</h1>
+<p class="details">Bharat Chandera, DevOps.dev</p>
+<p class="details">Article date: <time datetime="2026-12-10">10 December 2026</time>. Summary date: <time datetime="2026-12-23">23 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@bharat.chandera/logging-in-net-stop-logging-like-its-2015-335eb282585c" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Seven common habits make .NET application logs hard to search and costly to run, and each has a simple fix that keeps log values as separate, searchable fields.</p>
+<h2>Credibility at a glance</h2>
+<p><strong>Medium.</strong> Most of the advice matches the official documentation, but the article cites nothing, and two of its examples do not work together without a setting it never mentions.</p>
+<h2>Seven habits and their fixes</h2>
+<p>A structured log stores values such as an order number as named fields, not only as part of a sentence.</p>
+<div class="table"><table>
+<thead><tr><th>Old habit</th><th>Suggested fix</th></tr></thead>
+<tbody>
+<tr><td>Building the message with string interpolation</td><td data-label="Suggested fix">A fixed message with named placeholders</td></tr>
+<tr><td>Logging only the text of an error</td><td data-label="Suggested fix">Passing the whole exception to the logger</td></tr>
+<tr><td>Marking everything as &quot;Information&quot;</td><td data-label="Suggested fix">Giving each level a clear meaning</td></tr>
+<tr><td>No link between lines of one request</td><td data-label="Suggested fix">Shared fields (scopes) and trace identifiers</td></tr>
+<tr><td>Ordinary logging calls in very busy code</td><td data-label="Suggested fix">Logging methods generated at compile time</td></tr>
+<tr><td>Logging passwords and personal data</td><td data-label="Suggested fix">Logging identifiers and hiding the rest</td></tr>
+<tr><td>Plain text in production</td><td data-label="Suggested fix">Structured JSON output</td></tr>
+</tbody>
+</table></div>
+<h2>Main claims</h2>
+<ul>
+<li>String interpolation inserts values into the text before the logger sees them. The logger can then no longer store them as fields.</li>
+<li>Logging only the message of an exception loses its type, its inner exceptions and the stack trace, which shows where it happened.</li>
+<li>Scopes add the same fields, such as an order number, to every line inside them. OpenTelemetry, an open standard for monitoring data, adds trace identifiers.</li>
+<li>The <code>LoggerMessage</code> source generator removes the cost of templates and boxing, which is wrapping simple values in objects. It also checks messages at compile time.</li>
+<li>Searching the code for three patterns takes a minute, and fixing them removes most of the trouble.</li>
+</ul>
+<h2>What follows from it</h2>
+<p>The author advises .NET developers to start with a quick search of their own project. They should look for interpolated messages, logged <code>ex.Message</code> values and empty <code>catch</code> blocks. The choice of library matters less than keeping values as fields.</p>
+<h2>Do the claims hold up</h2>
+<div class="table"><table>
+<thead><tr><th>Claim</th><th>Verdict</th><th>Independent source</th></tr></thead>
+<tbody>
+<tr><td>Interpolation loses the link between names and values</td><td data-label="Verdict">Confirmed</td><td data-label="Independent source"><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca2254" rel="noopener noreferrer">Microsoft rule CA2254</a></td></tr>
+<tr><td>Generated logging methods are faster and checked at compile time</td><td data-label="Verdict">Confirmed</td><td data-label="Independent source"><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/logger-message-generator" rel="noopener noreferrer">Microsoft on source generation</a></td></tr>
+<tr><td>OpenTelemetry adds trace identifiers to logs</td><td data-label="Verdict">Confirmed</td><td data-label="Independent source"><a href="https://opentelemetry.io/docs/languages/dotnet/logs/correlation/" rel="noopener noreferrer">OpenTelemetry documentation</a></td></tr>
+<tr><td>With scopes, every line carries the shared fields</td><td data-label="Verdict">Partly</td><td data-label="Independent source"><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/logging/overview" rel="noopener noreferrer">Microsoft on logging</a></td></tr>
+<tr><td>Passwords, tokens and card data do not belong in logs</td><td data-label="Verdict">Confirmed</td><td data-label="Independent source"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" rel="noopener noreferrer">OWASP cheat sheet</a></td></tr>
+</tbody>
+</table></div>
+<p><strong>Scopes.</strong> The console output shows scopes only when the <code>IncludeScopes</code> setting is on. In the <a href="https://raw.githubusercontent.com/dotnet/runtime/main/src/libraries/Microsoft.Extensions.Logging.Console/src/ConsoleFormatterOptions.cs" rel="noopener noreferrer">.NET source code</a> this setting has no starting value, so it is off. The article&#39;s JSON example does not turn it on. A reader who copies both examples will therefore not see the order and customer fields from the scope.</p>
+<p><strong>Trace identifiers.</strong> They appear only on lines written while a traced operation is active. In ASP.NET Core this covers lines written during a request.</p>
+<p><strong>Personal data.</strong> OWASP, a non-profit that publishes security guidance, does not ban e-mail addresses outright. It lists them as data that needs special treatment.</p>
+<p><strong>The one-minute search.</strong> The claim that three fixes remove most of the trouble is an opinion. The suggested patterns also cover only two logging levels, so interpolated warnings would be missed. Rule CA2254 finds such messages at every level, but by default it appears only as a suggestion.</p>
+<h2>The article&#39;s sources</h2>
+<p>The article gives no sources. Its only links lead to the author&#39;s profile. I compared its advice with documentation from Microsoft, OpenTelemetry and OWASP.</p>
+<h2>The author and their interest</h2>
+<p><strong>Fact:</strong> The note under <a href="https://blog.devops.dev/logging-in-net-stop-logging-like-its-2015-335eb282585c" rel="noopener noreferrer">the article</a> presents Bharat Chandera as an experienced .NET and Angular developer. I could not confirm the author&#39;s employer. <strong>Fact:</strong> The article mentions Seq, Elastic, Application Insights and Serilog, but it recommends none of them over the others. It links to no product, course or newsletter. I found no sign of a hidden interest.</p>
+<h2>Critique</h2>
+<p>The strongest part is the format: each habit is short, concrete and paired with a fix that can be applied the same day. The weakest point is the scope example, which gives no visible result with the JSON setup shown later. The most important omission is automation, because the built-in rule CA2254 and Microsoft&#39;s own <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/logger-message-generator" rel="noopener noreferrer">tools for hiding sensitive data</a> go unmentioned. The best counterargument is that small applications read only by people may not need structured logs, and Microsoft itself allows switching the rule off in that case. Rely on the article as a checklist, but verify the scope settings and test what your log platform really stores.</p>
+</article>
+</main>
+
+</body>
+</html>

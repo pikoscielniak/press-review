@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 Trillion Parameters, 55 Billion Awake: Amazon Ergo’s MoE</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 23 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#1f7a6d"/><path d="M0 0h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M240 120h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M240 0h120a120 120 0 0 1-120 120Z" fill="#ffd166"/><path d="M480 120h-120a120 120 0 0 1 120-120Z" fill="#48b39b"/><path d="M480 0h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M120 240h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M120 120h120a120 120 0 0 1-120 120Z" fill="#ffd166"/><path d="M360 240h-120a120 120 0 0 1 120-120Z" fill="#48b39b"/><path d="M360 120h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M600 240h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M0 240h120a120 120 0 0 1-120 120Z" fill="#ffd166"/><path d="M240 360h-120a120 120 0 0 1 120-120Z" fill="#48b39b"/><path d="M240 240h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M480 360h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M480 240h120a120 120 0 0 1-120 120Z" fill="#ffd166"/></svg>
+<div><h1 lang="en">1.1 Trillion Parameters, 55 Billion Awake: Amazon Ergo’s MoE</h1>
+<p class="details">Nitin Bisht, All in AI</p>
+<p class="details">Article date: <time datetime="2026-12-17">17 December 2026</time>. Summary date: <time datetime="2026-12-23">23 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@nitin.bisht96/1-1-trillion-parameters-55-billion-awake-amazon-ergos-moe-f72a0cbda1bf" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Amazon Ergo uses only about 5% of its 1.1 trillion parameters for each token, which saves computation but not the memory needed to hold the whole model.</p>
+<h2>Credibility at a glance</h2>
+<p><strong>High.</strong> Amazon&#39;s model files and an independent technical guide confirm the main facts, although the article links to none of its sources.</p>
+<h2>How one layer handles a token</h2>
+<p>A token is a small piece of text. Parameters are the learned numbers inside a model. An expert is one of many small networks inside a layer.</p>
+<pre class="mermaid">%%{init: {&quot;themeVariables&quot;: {&quot;fontSize&quot;: &quot;22px&quot;}}}%%
+flowchart TD
+    A[A token enters the layer] --&gt; B[Router scores 256 experts]
+    B --&gt; C[The 8 best experts run]
+    A --&gt; D[1 shared expert always runs]
+    C --&gt; E[Results are combined]
+    D --&gt; E
+    E --&gt; F[Next layer, with a new choice of experts]</pre>
+<h2>Main claims</h2>
+<ul>
+<li>Ergo has 1.1 trillion parameters, of which 55 billion work on each token.</li>
+<li>Each of its 63 expert layers chooses 8 of 256 experts and always adds one shared expert.</li>
+<li>The router scores experts with the sigmoid function, so the scores do not have to add up to 1.</li>
+<li>All weights must stay available, because the next token may need other experts. The smallest version takes 626 GB.</li>
+<li>Using 5% of the parameters does not make the model 20 times cheaper. Communication, uneven load and memory also cost money.</li>
+<li>Amazon reports more than 400 output tokens per second, and up to 2,200 in a limited preview called Turbo.</li>
+</ul>
+<h2>What follows from it</h2>
+<p>The author advises developers to look at active parameters for computation and at total parameters for memory. Open weights do not mean that a company can easily run the model itself. For coding agents, the article recommends measuring the cost of a successfully finished task instead of raw speed.</p>
+<h2>Do the claims hold up</h2>
+<div class="table"><table>
+<thead><tr><th>Claim</th><th>Verdict</th><th>Source checked</th></tr></thead>
+<tbody>
+<tr><td>1.1 trillion parameters, 55 billion active</td><td data-label="Verdict">Confirmed</td><td data-label="Source checked"><a href="https://artificialanalysis.ai/models/amazon-ergo" rel="noopener noreferrer">Artificial Analysis</a></td></tr>
+<tr><td>63 expert layers, 8 of 256 experts, 1 shared</td><td data-label="Verdict">Confirmed</td><td data-label="Source checked"><a href="https://lmsysorg.mintlify.app/cookbook/autoregressive/Amazon/Ergo" rel="noopener noreferrer">SGLang guide</a></td></tr>
+<tr><td>The smallest version takes 626 GB</td><td data-label="Verdict">Confirmed</td><td data-label="Source checked"><a href="https://lmsysorg.mintlify.app/cookbook/autoregressive/Amazon/Ergo" rel="noopener noreferrer">SGLang guide</a></td></tr>
+<tr><td>Sigmoid lets the router score independently before choosing</td><td data-label="Verdict">Partly</td><td data-label="Source checked"><a href="https://huggingface.co/Amazon-FMR/Ergo/raw/main/config.json" rel="noopener noreferrer">Model configuration</a></td></tr>
+<tr><td>More than 400 tokens per second</td><td data-label="Verdict">Partly</td><td data-label="Source checked"><a href="https://artificialanalysis.ai/models/amazon-ergo" rel="noopener noreferrer">Artificial Analysis</a></td></tr>
+</tbody>
+</table></div>
+<p><strong>Sigmoid.</strong> Ergo does use it. The explanation is incomplete, though. For a single token, sigmoid and the more common softmax put the same raw scores in the same order. In the article&#39;s own example code, both would choose the same two experts. The difference appears in the weights of the experts, in training and when a correction is added to the scores.</p>
+<p><strong>Speed.</strong> Artificial Analysis, an independent testing site, showed 349 tokens per second when I checked. That is fast, but about 13% below Amazon&#39;s figure. I found no independent test of the 2,200 figure. The author does say that these are Amazon&#39;s own numbers.</p>
+<h2>The article&#39;s sources</h2>
+<div class="table"><table>
+<thead><tr><th>Source</th><th>Type</th><th>Does it support the author</th></tr></thead>
+<tbody>
+<tr><td><a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noopener noreferrer">Amazon&#39;s model card</a></td><td data-label="Type">The maker&#39;s documentation</td><td data-label="Does it support the author">Yes, on experts, memory and context length</td></tr>
+<tr><td><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" rel="noopener noreferrer">Bedrock documentation</a></td><td data-label="Type">The maker&#39;s documentation</td><td data-label="Does it support the author">Yes, on price, launch date and standard speed</td></tr>
+<tr><td><a href="https://aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" rel="noopener noreferrer">Trainium3SR announcement</a></td><td data-label="Type">Company news about its own product</td><td data-label="Does it support the author">Yes, on 2,200 tokens per second</td></tr>
+<tr><td>&quot;Independent inspection&quot; of the architecture</td><td data-label="Type">Not identified</td><td data-label="Does it support the author">Could not be checked</td></tr>
+</tbody>
+</table></div>
+<p>The article links to no outside sources. All its links lead to the author&#39;s profiles and other articles. I found the named Amazon materials myself. The article does not say who made the independent inspection, but the SGLang guide gives the same layer count.</p>
+<h2>The author and their interest</h2>
+<p><strong>Fact:</strong> Nitin Bisht&#39;s Medium profile lists writing about AI agents, language models and shipping AI products. I found no reliable page about the author&#39;s employer, so I cannot say whether there is a professional link to Amazon. <strong>Fact:</strong> The article ends with links to five other texts by the author and a request to follow. I found no sign of sponsorship, a partner link or a product for sale. The article also separates Amazon&#39;s claims from independent results, which speaks in its favour.</p>
+<h2>Critique</h2>
+<p>The strongest part is the clear separation of computation from memory, which many descriptions of such models blur. The weakest point is the lack of links, because readers cannot check the figures without searching for them. The most important omission is how much the model writes: Artificial Analysis measured about 186,000 output tokens per task, against a median of 141,000. This strengthens the author&#39;s own warning that a low price per token does not guarantee a cheap task. The best counterargument to the focus on self-hosting is that most developers will rent Ergo and never face its memory needs. Rely on the article for the basic mechanism, but check speed and cost on your own tasks.</p>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const [fill, border, text, line] = dark ? ['#3b2a63', '#ff9a78', '#f3eefc', '#b9aed0'] : ['#ffe6d8', '#ff6b4a', '#1d1530', '#3b1d5e'];
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'strict',
+  theme: 'base',
+  themeVariables: { darkMode: dark, primaryColor: fill, primaryBorderColor: border, primaryTextColor: text, lineColor: line },
+});
+</script>
+</body>
+</html>

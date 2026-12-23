@@ -1,0 +1,154 @@
+{
+  "articles": [
+    {
+      "slug": "forget-mcp-freehand-harness",
+      "title": "Forget MCP. Freehand Harness Microsoft 10x Better",
+      "url": "https://medium.com/@GaoDalie_AI/forget-mcp-freehand-harness-microsoft-10x-better-1e0baf06b929",
+      "author": "Gao Dalie",
+      "publication": "Data Science Collective",
+      "publishedOn": "2026-12-11",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "amazon-docs-nobody-reads",
+      "title": "Amazon’s Engineers Have a New Word for Docs Nobody Reads: “AI;DR”",
+      "url": "https://medium.com/@speedcraft21/amazons-engineers-have-a-new-word-for-docs-nobody-reads-ai-dr-e9d9c43c3d5a",
+      "author": "The Speedcraft Lab",
+      "publication": "Beyond Localhost",
+      "publishedOn": "2026-12-09",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "teams-will-stop-reading-code",
+      "title": "By the end of 2027, the best software teams will stop reading their code",
+      "url": "https://medium.com/@NMitchem/the-best-software-teams-will-stop-reading-code-by-2027-73d60e937e71",
+      "author": "Noah Mitchem",
+      "publication": "Medium",
+      "publishedOn": "2026-11-30",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "we-are-all-staff-engineers-now",
+      "title": "We’re all staff engineers now",
+      "url": "https://medium.com/@scott.batson_76410/were-all-staff-engineers-now-fc0595b0919f",
+      "author": "Scott Batson",
+      "publication": "scottbatson.dev",
+      "publishedOn": "2026-12-15",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "definitive-end-of-ai-fomo",
+      "title": "This Is The Definitive End of AI FOMO",
+      "url": "https://medium.com/@jproco/this-is-the-definitive-end-of-ai-fomo-341b45a3dd37",
+      "author": "Joe Procopio",
+      "publication": "Entrepreneurship Handbook",
+      "publishedOn": "2026-12-14",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "china-giving-away-ai-models",
+      "title": "Why Is China Giving Away Its Best AI Models to the World for Free?",
+      "url": "https://medium.com/@zahratelaml2017/why-is-china-giving-away-its-best-ai-models-to-the-world-for-free-0fb9f3e92e41",
+      "author": "Nada Shawky",
+      "publication": "Predict",
+      "publishedOn": "2026-12-01",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "ukraine-weapon-never-used-in-war",
+      "title": "World First: Ukraine Just Unlocked a Weapon the World Has Never Used in War",
+      "url": "https://medium.com/@lucianmarek12/world-first-ukraine-just-unlocked-a-weapon-the-world-has-never-used-in-war-c2867edbd779",
+      "author": "Lucian Marek",
+      "publication": "Medium",
+      "publishedOn": "2026-11-26",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "java-28-changes",
+      "title": "I Didn’t Expect Java 28 to Change This Much",
+      "url": "https://medium.com/@harrymarkjava/i-didnt-expect-java-28-to-change-this-much-afad110a6707",
+      "author": "Harry",
+      "publication": "Javarevisited",
+      "publishedOn": "2026-12-14",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "brutal-realities-of-software-engineering",
+      "title": "10 Brutal Realities of Software Engineering in 2027",
+      "url": "https://medium.com/@tanmay.bansal20/10-brutal-realities-of-software-engineering-in-2027-0594441b4008",
+      "author": "Tanmay Bansal",
+      "publication": "Artificial Intelligence in Plain English",
+      "publishedOn": "2026-12-10",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "logging-in-dotnet",
+      "title": "Logging in .NET: Stop Logging Like It’s 2015",
+      "url": "https://medium.com/@bharat.chandera/logging-in-net-stop-logging-like-its-2015-335eb282585c",
+      "author": "Bharat Chandera",
+      "publication": "DevOps.dev",
+      "publishedOn": "2026-12-10",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "let-your-coding-agent-prove-its-code",
+      "title": "How to Let Your Coding Agent Prove Its Code",
+      "url": "https://medium.com/@yanli.liu/let-your-coding-agent-prove-its-code-d34fc369156f",
+      "author": "Yanli Liu",
+      "publication": "All in AI",
+      "publishedOn": "2026-12-09",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "amazon-ergo-moe",
+      "title": "1.1 Trillion Parameters, 55 Billion Awake: Amazon Ergo’s MoE",
+      "url": "https://medium.com/@nitin.bisht96/1-1-trillion-parameters-55-billion-awake-amazon-ergos-moe-f72a0cbda1bf",
+      "author": "Nitin Bisht",
+      "publication": "All in AI",
+      "publishedOn": "2026-12-17",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "inference-spending-part-2",
+      "title": "Inference Spending Passed Training This Year Part 2",
+      "url": "https://medium.com/@han.heloir/the-careful-way-to-store-a-models-memory-wastes-most-of-it-6bcb3c53f1b7",
+      "author": "Han HELOIR YAN, Ph.D.",
+      "publication": "All in AI",
+      "publishedOn": "2026-11-20",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "why-most-ai-pilots-fail",
+      "title": "Why Most AI Pilots Fail",
+      "url": "https://medium.com/@akkhil0024/why-most-ai-pilots-fail-4276bb5c538a",
+      "author": "Akhil Kumar Gupta",
+      "publication": "All in AI",
+      "publishedOn": "2026-12-08",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "control-ai-driven-cyberattacks",
+      "title": "How Can We Control AI-Driven Cyberattacks? A Practical Framework for the AI Era",
+      "url": "https://medium.com/@akkhil0024/how-can-we-control-ai-driven-cyberattacks-a-practical-framework-for-the-ai-era-c13b2f9c7221",
+      "author": "Akhil Kumar Gupta",
+      "publication": "All in AI",
+      "publishedOn": "2026-12-09",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    }
+  ]
+}

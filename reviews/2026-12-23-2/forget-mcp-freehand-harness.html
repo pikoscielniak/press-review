@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forget MCP. Freehand Harness Microsoft 10x Better</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 23 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#ff6b4a"/><path d="M20 360V210a170 170 0 0 1 340 0V360Z" fill="#3b1d5e"/><path d="M65 360V210a125 125 0 0 1 250 0V360Z" fill="#ff9a78"/><path d="M110 360V210a80 80 0 0 1 160 0V360Z" fill="#fff1e3"/><path d="M350 360V210a110 110 0 0 1 220 0V360Z" fill="#ffcf5c"/><path d="M400 360V210a60 60 0 0 1 120 0V360Z" fill="#3b1d5e"/><circle cx="500" cy="60" r="30" fill="#fff1e3"/></svg>
+<div><h1 lang="en">Forget MCP. Freehand Harness Microsoft 10x Better</h1>
+<p class="details">Gao Dalie, Data Science Collective</p>
+<p class="details">Article date: <time datetime="2026-12-11">11 December 2026</time>. Summary date: <time datetime="2026-12-23">23 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@GaoDalie_AI/forget-mcp-freehand-harness-microsoft-10x-better-1e0baf06b929" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Microsoft&#39;s Freehand gives a strong AI model only a command line, a short prompt and control of its own memory, and it beats the elaborate tools built by model vendors.</p>
+<h2>Credibility at a glance</h2>
+<p><strong>Medium.</strong> The figures match the first version of Microsoft&#39;s paper, but the title exaggerates them and the author missed a correction published two days earlier.</p>
+<h2>What Freehand leaves to the model</h2>
+<p>A harness is the program around an AI model that gives it tools, instructions and memory.</p>
+<div class="table"><table>
+<thead><tr><th>Decision</th><th>Typical harness</th><th>Freehand</th></tr></thead>
+<tbody>
+<tr><td>How to approach a task</td><td data-label="Typical harness">Long instructions and workflows</td><td data-label="Freehand">A prompt of about 200 words</td></tr>
+<tr><td>Which tools to use</td><td data-label="Typical harness">Often 10 to 30 built-in tools</td><td data-label="Freehand">One command-line tool</td></tr>
+<tr><td>How long to wait</td><td data-label="Typical harness">Often a fixed limit</td><td data-label="Freehand">The model sets the limit</td></tr>
+<tr><td>What to remember</td><td data-label="Typical harness">Automatic summaries</td><td data-label="Freehand">The model edits its own history</td></tr>
+<tr><td>Fixed text sent each turn</td><td data-label="Typical harness">5,200 to 15,100 tokens</td><td data-label="Freehand">About 350 tokens</td></tr>
+</tbody>
+</table></div>
+<p>A token is a small piece of text, and users pay for each one.</p>
+<h2>Main claims</h2>
+<ul>
+<li>Freehand scored 5.1 percentage points higher than the vendors&#39; own harnesses and cost 49% less, across 11 test settings.</li>
+<li>Adding the prompt and 22 tools of OpenAI&#39;s Codex back into Freehand lowered scores by 2.5 to 3.8 points. Costs rose by 53% to 68%.</li>
+<li>On one task with long PDF reports, Freehand spent $2.66 and OpenCode spent $13.09, with almost the same score.</li>
+<li>Three weaker models did better with their vendors&#39; harnesses, by 5 to 7 points.</li>
+<li>The author concludes that the command line suits models better than MCP. MCP is a standard way to connect AI models to external tools.</li>
+</ul>
+<h2>What follows from it</h2>
+<p>The author advises giving strong models low-level access instead of many ready-made tools. Safety should then come from isolation, not from instructions. The article notes that Freehand is an early version without a sandbox, so it belongs in a container or a virtual machine.</p>
+<h2>Do the claims hold up</h2>
+<div class="table"><table>
+<thead><tr><th>Claim</th><th>Verdict</th><th>Source checked</th></tr></thead>
+<tbody>
+<tr><td>5.1 points better in 11 settings</td><td data-label="Verdict">Partly</td><td data-label="Source checked"><a href="https://arxiv.org/abs/2612.02442" rel="noopener noreferrer">Microsoft&#39;s paper</a>, no independent test found</td></tr>
+<tr><td>49% cheaper</td><td data-label="Verdict">Misleading</td><td data-label="Source checked"><a href="https://arxiv.org/abs/2612.02442" rel="noopener noreferrer">Revised paper: 45%</a></td></tr>
+<tr><td>Codex&#39;s prompt and tools make results worse</td><td data-label="Verdict">Partly</td><td data-label="Source checked"><a href="https://arxiv.org/abs/2612.02442" rel="noopener noreferrer">Microsoft&#39;s paper</a>, no independent test found</td></tr>
+<tr><td>&quot;10x better&quot; and &quot;Forget MCP&quot;</td><td data-label="Verdict">Misleading</td><td data-label="Source checked"><a href="https://arxiv.org/abs/2612.02442" rel="noopener noreferrer">Microsoft&#39;s paper</a></td></tr>
+<tr><td>No sandbox and no confirmation</td><td data-label="Verdict">Confirmed</td><td data-label="Source checked"><a href="https://github.com/microsoft/FreeHand" rel="noopener noreferrer">Project page</a></td></tr>
+</tbody>
+</table></div>
+<p><strong>5.1 points.</strong> Both versions of the paper report this average. The authors of the tool ran the tests themselves. One <a href="https://groundtruth.day/news/microsoft-freehand-agent-harness-paper.html" rel="noopener noreferrer">outside review</a> calls for independent replication.</p>
+<p><strong>49%.</strong> The <a href="https://arxiv.org/html/2612.02442v1" rel="noopener noreferrer">first version</a> said 49%. The revision of 9 December says 45%, and the article is dated 11 December. The saving remains large.</p>
+<p><strong>Codex&#39;s tools.</strong> The paper supports the numbers, and the revision changes the cost increases only slightly, to 52% and 67%. The test covers one vendor&#39;s prompt and tools on two benchmarks.</p>
+<p><strong>The title.</strong> Nothing in the paper is ten times better on average. The paper also has no separate test of MCP. It mentions MCP mainly as one of several ways to add tools.</p>
+<p><strong>The waiting example.</strong> The article says other frameworks have a fixed limit of 30 seconds. In the paper, this example concerns one tool, mini-swe-agent, which also uses only a command line. The $2.28 and the cost above $70 come from single runs. The revised paper gives averages of $4.27 and $42.60.</p>
+<h2>The article&#39;s sources</h2>
+<div class="table"><table>
+<thead><tr><th>Source</th><th>Type</th><th>Does it support the author</th></tr></thead>
+<tbody>
+<tr><td><a href="https://arxiv.org/abs/2612.02442" rel="noopener noreferrer">Microsoft&#39;s paper</a></td><td data-label="Type">Research by the tool&#39;s makers</td><td data-label="Does it support the author">Partly, because the article uses older figures</td></tr>
+<tr><td><a href="https://github.com/microsoft/FreeHand" rel="noopener noreferrer">Freehand repository</a></td><td data-label="Type">The makers&#39; own documentation</td><td data-label="Does it support the author">Yes on design and risks, but it now says 45%</td></tr>
+</tbody>
+</table></div>
+<p>The article links to one substantive source, the repository, and I opened it. It describes the paper but does not link to it, so I found and opened both versions. The article also says that 98.4% of Claude Code is infrastructure. It gives no source for this, and I did not check the original study.</p>
+<h2>The author and their interest</h2>
+<p><strong>Fact:</strong> Gao Dalie runs a <a href="https://www.patreon.com/GaoDalie_AI" rel="noopener noreferrer">Patreon page with paid membership</a>, and the article sends readers there for the full code. <strong>Fact:</strong> The section called complete code contains only a prompt and a tool description, without the working loop. <strong>Fact:</strong> The article asks readers for 50 claps, which are Medium&#39;s form of applause. <strong>Circumstantial:</strong> Two other articles listed below the text also promise something &quot;10x Better&quot;, so the title looks like a formula. I found no sign of a link to Microsoft. The Medium profile mentions a research role at NC State University, which I could not confirm.</p>
+<h2>Critique</h2>
+<p>The strongest part is the clear explanation of what a harness decides for the model and what that costs. The weakest point is the title, which turns a gain of about five points and a halved cost into a tenfold victory. The most important omission is that the makers of Freehand produced all the results. The best counterargument is in the paper itself: against mini-swe-agent on Terminal-Bench 4, Freehand&#39;s lead was not statistically significant. Rely on the article for the idea and the safety warning, but take the numbers from the revised paper and test them on your own tasks.</p>
+</article>
+</main>
+
+</body>
+</html>

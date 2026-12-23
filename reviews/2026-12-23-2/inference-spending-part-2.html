@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference Spending Passed Training This Year Part 2</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 23 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#2d4de0"/><path d="M20 360V210a170 170 0 0 1 340 0V360Z" fill="#14205c"/><path d="M65 360V210a125 125 0 0 1 250 0V360Z" fill="#8fa4ff"/><path d="M110 360V210a80 80 0 0 1 160 0V360Z" fill="#ffffff"/><path d="M350 360V210a110 110 0 0 1 220 0V360Z" fill="#ffb8d9"/><path d="M400 360V210a60 60 0 0 1 120 0V360Z" fill="#14205c"/><circle cx="500" cy="60" r="30" fill="#ffffff"/></svg>
+<div><h1 lang="en">Inference Spending Passed Training This Year Part 2</h1>
+<p class="details">Han HELOIR YAN, Ph.D., All in AI</p>
+<p class="details">Article date: <time datetime="2026-11-20">20 November 2026</time>. Summary date: <time datetime="2026-12-23">23 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@han.heloir/the-careful-way-to-store-a-models-memory-wastes-most-of-it-6bcb3c53f1b7" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Older systems for running language models wasted most of the memory reserved for conversations, and three techniques recover that space at three different prices.</p>
+<h2>Credibility at a glance</h2>
+<p><strong>Medium.</strong> The central figures match the original research, but one statement credited to the documentation is not on the linked page, and one cost is played down.</p>
+<h2>Three fixes and their prices</h2>
+<p>While answering, a model keeps notes on every earlier token, which is a small piece of text. These notes are called the KV cache and they fill the memory of the GPU, the chip that runs the model.</p>
+<div class="table"><table>
+<thead><tr><th>Technique</th><th>Problem it solves</th><th>Gain</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td>Paged attention</td><td data-label="Problem it solves">Reserved but empty memory</td><td data-label="Gain">Waste falls below 4%</td><td data-label="Price">A table lookup at every read</td></tr>
+<tr><td>8-bit KV cache</td><td data-label="Problem it solves">Each number takes 16 bits</td><td data-label="Gain">About twice the room</td><td data-label="Price">Rounding errors</td></tr>
+<tr><td>Decode context parallelism</td><td data-label="Problem it solves">Several GPUs hold the same copy</td><td data-label="Gain">Each GPU holds only a part</td><td data-label="Price">Data exchange between GPUs</td></tr>
+</tbody>
+</table></div>
+<h2>Main claims</h2>
+<ul>
+<li>In 2023, researchers found that 60% to 80% of the memory reserved for conversations held nothing.</li>
+<li>Paged attention splits the cache into small blocks and hands them out only when needed. Work finished per second rose 2 to 4 times.</li>
+<li>Storing numbers in 8 bits instead of 16 doubles the room, but each company must test the answers on its own tasks.</li>
+<li>Adding GPUs can multiply the cache instead of dividing it. DeepSeek R1 on 8 GPUs keeps 8 copies.</li>
+<li>Splitting the cache by token position removes the copies. The makers of the vLLM engine report 3 times the throughput on long tasks.</li>
+</ul>
+<h2>What follows from it</h2>
+<p>The author treats paged attention as a standard that everyone should use. The other two techniques depend on the work. They help platforms that load very long documents, and give little to platforms with short questions.</p>
+<h2>Do the claims hold up</h2>
+<div class="table"><table>
+<thead><tr><th>Claim</th><th>Verdict</th><th>Source checked</th></tr></thead>
+<tbody>
+<tr><td>60% to 80% of the memory was wasted</td><td data-label="Verdict">Confirmed</td><td data-label="Source checked"><a href="https://arxiv.org/abs/2309.06180" rel="noopener noreferrer">vLLM paper</a>, no independent test found</td></tr>
+<tr><td>The cost of paging is small and nobody disputes it</td><td data-label="Verdict">Contradicted</td><td data-label="Source checked"><a href="https://arxiv.org/abs/2405.04437" rel="noopener noreferrer">vAttention paper</a></td></tr>
+<tr><td>The loss of accuracy at 8 bits is typically minimal</td><td data-label="Verdict">Partly</td><td data-label="Source checked"><a href="https://vllm.ai/blog/2026-04-22-fp8-kvcache" rel="noopener noreferrer">vLLM tests from April 2026</a></td></tr>
+<tr><td>DeepSeek R1 on 8 GPUs keeps 8 copies</td><td data-label="Verdict">Confirmed</td><td data-label="Source checked"><a href="https://docs.vllm.ai/en/latest/serving/context_parallel_deployment.html" rel="noopener noreferrer">vLLM guide</a></td></tr>
+<tr><td>3 times the throughput on long tasks</td><td data-label="Verdict">Partly</td><td data-label="Source checked"><a href="https://vllm.ai/blog/2026-08-07-decode-context-parallelism" rel="noopener noreferrer">vLLM report</a></td></tr>
+</tbody>
+</table></div>
+<p><strong>Wasted memory.</strong> The paper says that 20.4% to 38.2% of the memory held useful data. The author&#39;s calculation is therefore correct. The measurement comes from the creators of vLLM, who compared it with older systems.</p>
+<p><strong>The cost of paging.</strong> The vLLM paper itself measured 20% to 26% slower attention, the step that reads the cache. The whole system was still much faster. The authors of vAttention do argue against this price, and report up to 1.23 times higher throughput without paging.</p>
+<p><strong>Accuracy at 8 bits.</strong> The vLLM team found losses of at most 1 to 2 points in reasoning tests. Results on long texts varied more. One long-text test fell from 91% to 13% because of a calculation problem, and a fix brought it back to 89%.</p>
+<p><strong>Three times.</strong> The test used one model on one machine with 8 GPUs. It compares the new method at 512 simultaneous requests with the old one at its ceiling, which it reached at about 64.</p>
+<h2>The article&#39;s sources</h2>
+<div class="table"><table>
+<thead><tr><th>Source</th><th>Type</th><th>Does it support the author</th></tr></thead>
+<tbody>
+<tr><td><a href="https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/" rel="noopener noreferrer">vLLM documentation on the 8-bit cache</a></td><td data-label="Type">The makers&#39; documentation</td><td data-label="Does it support the author">Partly, because I did not find the words about minimal loss</td></tr>
+<tr><td><a href="https://vllm.ai/blog/2026-08-07-decode-context-parallelism" rel="noopener noreferrer">vLLM report on splitting the cache</a></td><td data-label="Type">The makers&#39; own test</td><td data-label="Does it support the author">Yes, but for one setup</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2309.06180" rel="noopener noreferrer">vLLM paper</a></td><td data-label="Type">Research</td><td data-label="Does it support the author">Yes, all figures match</td></tr>
+<tr><td><a href="https://docs.vllm.ai/en/latest/serving/context_parallel_deployment.html" rel="noopener noreferrer">vLLM guide to splitting the cache</a></td><td data-label="Type">The makers&#39; documentation</td><td data-label="Does it support the author">Yes</td></tr>
+</tbody>
+</table></div>
+<p>I opened all 4 substantive linked sources. All of them come from the vLLM project or its creators. The page on the 8-bit cache does recommend calibration, as the author says. I also looked at several older versions of that page and did not find the statement about minimal loss there. It may have come from another page.</p>
+<h2>The author and their interest</h2>
+<p><strong>Fact:</strong> The <a href="https://fr.linkedin.com/in/hanheloiryan" rel="noopener noreferrer">LinkedIn profile linked in the article</a> lists the AI company Mistral as the current employer. The article does not mention this. <strong>Circumstantial:</strong> The example is a bank that runs models on its own GPUs, a choice that may suit companies selling models for private use. The article recommends no Mistral product, and I found no sign that the employer influenced the text. <strong>Fact:</strong> The author states openly that the bank is invented. The article asks for 50 claps, which are Medium&#39;s form of applause, and leads to the other parts of the series.</p>
+<h2>Critique</h2>
+<p>The strongest part is the patient explanation, which takes a reader from an empty block of memory to a split across GPUs. The weakest point is the claim that nobody objects to the cost of paging, because published research does exactly that. The most important omission is that every figure comes from the makers of one engine, vLLM. The best counterargument is that the 8-bit cache can do more harm than the text suggests when the software handles long texts badly. The title promises a story about spending, but this part gives no spending figures. Rely on the article to understand the three techniques, but test accuracy and speed on your own model and documents.</p>
+</article>
+</main>
+
+</body>
+</html>
