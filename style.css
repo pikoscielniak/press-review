@@ -1,16 +1,13 @@
 :root {
   color-scheme: light dark;
-  --ink: #17303b;
-  --marker: #ffdf4f;
-  --text: light-dark(#17303b, #e3eaec);
-  --muted: light-dark(#536872, #9fb1b8);
-  --background: light-dark(#edf2f2, #0f1c22);
-  --card: light-dark(#ffffff, #182a32);
-  --line: light-dark(#ccd8da, #2e444e);
-  --shade: light-dark(#e2eaeb, #213740);
-  --link: light-dark(#00607a, #7fd0e6);
-  --highlight: light-dark(#ffe88a, #5e5213);
-  --headline: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --text: light-dark(#1d1530, #f3eefc);
+  --muted: light-dark(#665d7c, #b9aed0);
+  --background: light-dark(#ffffff, #140e22);
+  --card: light-dark(#ffffff, #1f1733);
+  --shade: light-dark(#f5f1fb, #2a2043);
+  --line: light-dark(#e2dbee, #3b2f58);
+  --link: light-dark(#5a2ca8, #c9a8ff);
+  --round: 1.25rem;
 }
 
 * { box-sizing: border-box; }
@@ -23,82 +20,109 @@ body {
   overflow-wrap: break-word;
 }
 
-main, header > div {
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem;
+header, main { max-width: 73rem; margin: 0 auto; padding: 0 1.5rem; }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.75rem;
+  color: var(--muted);
 }
+header p { margin: 0; }
+main { padding-bottom: 5rem; }
 
-h1, h2, h3 { font-family: var(--headline); line-height: 1.2; text-wrap: balance; }
-h1 { margin: 0; font-size: clamp(1.875rem, 6vw, 3rem); }
-a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.site-name { color: var(--text); font-size: 1.625rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
 
-header { background: var(--ink); color: #dbe6e9; border-bottom: 0.375rem solid var(--marker); }
-header h1 { color: #ffffff; }
-header a, header :focus-visible { color: var(--marker); outline-color: var(--marker); }
-header nav { margin-bottom: 1rem; font-size: 0.9375rem; }
-header p { margin: 0.75rem 0 0; color: inherit; }
-header p + p { margin-top: 0.25rem; }
-header p:has(.button) { margin-top: 1.25rem; }
-.marker { padding: 0 0.2em; background: var(--marker); color: var(--ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+h1 a, h2 a, h3 a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 0.12em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 0.25rem; }
 
 .button {
+  position: relative;
   display: inline-block;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid currentColor;
-  border-radius: 0.375rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 2rem;
+  background: var(--shade);
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
 }
-.button:hover { text-decoration: underline; }
-
 .details { margin: 0.25rem 0; color: var(--muted); font-size: 0.9375rem; }
-.articles p:last-child { margin-bottom: 0; }
-.sentence { margin: 0.5rem 0 0.75rem; }
+.sentence { margin: 0.75rem 0; }
+
+.cover { display: block; width: 100%; height: 13rem; border-radius: var(--round); }
 
 .reviews, .articles { margin: 0; padding: 0; list-style: none; }
-.reviews > li, main > .articles > li {
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--card);
+.reviews { margin-top: 1rem; }
+h1 + .reviews { margin-top: 2.5rem; }
+.reviews > li + li { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.reviews h2 { font-size: 1.375rem; }
+.articles { display: grid; gap: 2.5rem 2rem; margin-top: 1.5rem; }
+.articles > li { position: relative; }
+.articles .cover, .opening .cover { margin-bottom: 1.25rem; }
+.articles :is(h2, h3) { font-size: 1.5rem; }
+.card-link::after { content: ""; position: absolute; inset: 0; }
+.featured > li:first-child :is(h2, h3), .opening h1 { font-size: clamp(2rem, 4vw, 2.875rem); }
+.opening h1 { margin-bottom: 1.25rem; }
+
+@media (min-width: 48rem) {
+  .reviews > li + li { margin-top: 4.5rem; padding-top: 2.5rem; }
+  .compact { grid-template-columns: repeat(3, 1fr); }
+  .compact .cover { height: 11rem; }
+  .compact h3 { font-size: 1.3125rem; }
+  .featured { grid-template-columns: 1fr 1fr; row-gap: 3rem; }
+  .featured .cover { height: 16rem; }
+  .featured :is(h2, h3) { font-size: 1.75rem; }
+
+  /* The first article leads. A last one without a neighbour fills its row in the same way. */
+  .opening, .featured > li:first-child, .featured > li:last-child:nth-child(even) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  :is(.opening, .featured > li:first-child, .featured > li:last-child:nth-child(even)) .cover { height: 25rem; margin: 0; }
 }
-.reviews h2, .articles h2 { margin: 0; font-size: 1.5rem; }
-.reviews h3 { margin: 0; font-size: 1.1875rem; }
-.reviews .articles > li { margin-top: 1.25rem; padding-left: 1rem; border-left: 0.25rem solid var(--marker); }
 
-article h2 { margin: 3rem 0 0.75rem; font-size: 1.5rem; }
-article h2:first-child { margin-top: 0; color: var(--muted); font: 600 0.9375rem system-ui, sans-serif; }
-article h2:first-child + p { display: inline; background: var(--highlight); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.1em 0.25em; font: 1.375rem/1.7 var(--headline); }
-li { margin-bottom: 0.4rem; }
+article { max-width: 46rem; margin: 3.5rem auto 0; }
+article h2 { margin: 3rem 0 0.75rem; font-size: 1.625rem; }
+article h2:first-child { margin: 0; color: var(--muted); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }
+article h2:first-child + p { margin-top: 0.5rem; font-size: 1.5rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+article li { margin-bottom: 0.5rem; }
+article li::marker { color: #ff6b4a; }
 
-.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--round); }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th, td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 tbody tr:last-child td { border-bottom: 0; }
 th { background: var(--shade); font-size: 0.9375rem; }
 td:first-child { font-weight: 600; }
 
-pre { overflow-x: auto; padding: 1rem; border-radius: 0.75rem; background: var(--shade); }
-pre.mermaid { border: 1px solid var(--line); background: var(--card); text-align: center; }
-blockquote { margin-inline: 0; padding-left: 1rem; border-left: 0.25rem solid var(--marker); }
+pre { overflow-x: auto; padding: 1.25rem; border-radius: var(--round); background: var(--shade); }
+pre.mermaid { text-align: center; }
+blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 0.25rem solid #ff6b4a; }
+
+@media (max-width: 48rem) {
+  header, main { padding-inline: 1rem; }
+  header { padding-block: 1.25rem; }
+  article { margin-top: 2.5rem; }
+  article h2 { margin-top: 2.5rem; font-size: 1.4375rem; }
+  article h2:first-child + p { font-size: 1.25rem; }
+  article ul, article ol { padding-left: 1.25rem; }
+  pre.mermaid { padding: 0.75rem 0.5rem; }
+}
 
 @media (max-width: 40rem) {
-  main, header > div { padding: 1.5rem 1rem; }
-  article h2 { margin-top: 2.25rem; font-size: 1.375rem; }
-  article h2:first-child + p { font-size: 1.1875rem; }
-  article ul, article ol { padding-left: 1.25rem; }
-  .reviews > li, main > .articles > li { padding: 1.125rem; }
-  pre.mermaid { padding: 0.5rem; }
-
-  .table { border: 0; background: none; }
+  .table { border: 0; }
   table, tbody, tr, td { display: block; }
   thead { display: none; }
-  tr { margin-bottom: 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); overflow: hidden; }
+  tr { margin-bottom: 0.75rem; border: 1px solid var(--line); border-radius: var(--round); background: var(--card); overflow: hidden; }
   td { border-bottom: 0; overflow-wrap: anywhere; }
   td:first-child { background: var(--shade); }
   td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.875rem; }
