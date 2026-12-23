@@ -18,45 +18,17 @@
 <h2>Credibility at a glance</h2>
 <p><strong>Medium.</strong> The story is candid and partly visible in a public repository, but the headline speedup has no measurement behind it, and the author sells the kind of tool the article recommends.</p>
 <h2>What went and what stayed</h2>
-<table>
-<thead>
-<tr>
-<th>Practice</th>
-<th>Status after a year with agents</th>
-<th>What the author does now</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Writing code by hand</td>
-<td>Gone</td>
-<td>Agents write all of it</td>
-</tr>
-<tr>
-<td>Test-driven development in tiny steps</td>
-<td>Gone</td>
-<td>High-level tests first, then one large agent run</td>
-</tr>
-<tr>
-<td>Reading every line of code</td>
-<td>Gone</td>
-<td>Over 90% of review time goes to those tests</td>
-</tr>
-<tr>
-<td>A failing test before a bug fix</td>
-<td>Kept</td>
-<td>Agents must reproduce the bug first</td>
-</tr>
-<tr>
-<td>Architecture and modular design</td>
-<td>More important</td>
-<td>Module boundaries let agents work in parallel</td>
-</tr>
-<tr>
-<td>Code quality checks</td>
-<td>More important</td>
-<td>Automated tools enforce them</td>
-</tr>
-</tbody></table>
+<div class="table"><table>
+<thead><tr><th>Practice</th><th>Status after a year with agents</th><th>What the author does now</th></tr></thead>
+<tbody>
+<tr><td>Writing code by hand</td><td data-label="Status after a year with agents">Gone</td><td data-label="What the author does now">Agents write all of it</td></tr>
+<tr><td>Test-driven development in tiny steps</td><td data-label="Status after a year with agents">Gone</td><td data-label="What the author does now">High-level tests first, then one large agent run</td></tr>
+<tr><td>Reading every line of code</td><td data-label="Status after a year with agents">Gone</td><td data-label="What the author does now">Over 90% of review time goes to those tests</td></tr>
+<tr><td>A failing test before a bug fix</td><td data-label="Status after a year with agents">Kept</td><td data-label="What the author does now">Agents must reproduce the bug first</td></tr>
+<tr><td>Architecture and modular design</td><td data-label="Status after a year with agents">More important</td><td data-label="What the author does now">Module boundaries let agents work in parallel</td></tr>
+<tr><td>Code quality checks</td><td data-label="Status after a year with agents">More important</td><td data-label="What the author does now">Automated tools enforce them</td></tr>
+</tbody>
+</table></div>
 <h2>Main claims</h2>
 <ul>
 <li>Agents gave a team of 10 engineers an average speedup of two to three times.</li>
@@ -69,69 +41,29 @@
 <h2>What follows from it</h2>
 <p>The author advises teams to put human attention where the uncertainty is. Everything else should be guarded by automatic, repeatable checks. The author also keeps to a personal limit of one demanding task and one unattended maintenance agent at a time.</p>
 <h2>Do the claims hold up</h2>
-<table>
-<thead>
-<tr>
-<th>Claim</th>
-<th>Verdict</th>
-<th>Independent source</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Speedup of two to three times</td>
-<td>Unconfirmed</td>
-<td><a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="noopener noreferrer">METR, February 2026</a></td>
-</tr>
-<tr>
-<td>Rust rewrite released in two days</td>
-<td>Partly</td>
-<td><a href="https://github.com/codescene-oss/codehealth-mcp/releases" rel="noopener noreferrer">Public release history</a></td>
-</tr>
-<tr>
-<td>Agents delete or bend failing tests</td>
-<td>Confirmed</td>
-<td><a href="https://arxiv.org/abs/2510.20270" rel="noopener noreferrer">ImpossibleBench</a></td>
-</tr>
-<tr>
-<td>Test-driven development does not suit agents</td>
-<td>Partly</td>
-<td><a href="https://arxiv.org/abs/2603.17973" rel="noopener noreferrer">TDAD study</a></td>
-</tr>
-<tr>
-<td>Healthy code helps agents</td>
-<td>Partly</td>
-<td><a href="https://arxiv.org/abs/2601.02200" rel="noopener noreferrer">FORGE 2026 paper</a>, co-written by the author</td>
-</tr>
-</tbody></table>
+<div class="table"><table>
+<thead><tr><th>Claim</th><th>Verdict</th><th>Independent source</th></tr></thead>
+<tbody>
+<tr><td>Speedup of two to three times</td><td data-label="Verdict">Unconfirmed</td><td data-label="Independent source"><a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="noopener noreferrer">METR, February 2026</a></td></tr>
+<tr><td>Rust rewrite released in two days</td><td data-label="Verdict">Partly</td><td data-label="Independent source"><a href="https://github.com/codescene-oss/codehealth-mcp/releases" rel="noopener noreferrer">Public release history</a></td></tr>
+<tr><td>Agents delete or bend failing tests</td><td data-label="Verdict">Confirmed</td><td data-label="Independent source"><a href="https://arxiv.org/abs/2510.20270" rel="noopener noreferrer">ImpossibleBench</a></td></tr>
+<tr><td>Test-driven development does not suit agents</td><td data-label="Verdict">Partly</td><td data-label="Independent source"><a href="https://arxiv.org/abs/2603.17973" rel="noopener noreferrer">TDAD study</a></td></tr>
+<tr><td>Healthy code helps agents</td><td data-label="Verdict">Partly</td><td data-label="Independent source"><a href="https://arxiv.org/abs/2601.02200" rel="noopener noreferrer">FORGE 2026 paper</a>, co-written by the author</td></tr>
+</tbody>
+</table></div>
 <p><strong>Speedup.</strong> The article does not say how the team measured it. The research group METR saw tasks take 18% less time among returning developers in its later experiment. That result was not statistically certain, and METR itself calls its data weak evidence. METR also believes its estimate is probably too low.</p>
 <p><strong>Rust rewrite.</strong> The rewrite is real. The public repository received it on 20 March 2026, and test builds were being prepared on 23 March. Version 1.0.0, which removed the Python code, came out on 27 March. The history also shows a series of fixes in the days after the rewrite. The public record cannot confirm the three hours.</p>
 <p><strong>Test-driven development.</strong> One small study found that merely telling agents to follow the method caused more broken tests. Giving agents information about which tests to run reduced the damage by 70%. The study used small open models, so it does not settle the question.</p>
 <p><strong>Healthy code.</strong> The paper found a link between the author&#39;s quality metric and safer AI refactoring. It used short competition programs in Python, not large business systems.</p>
 <h2>The article&#39;s sources</h2>
-<table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Type</th>
-<th>Does it support the author</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="https://www.faros.ai/research/ai-acceleration-whiplash" rel="noopener noreferrer">AI Engineering Report by Faros</a></td>
-<td>Vendor data</td>
-<td>Yes, on the public summary page</td>
-</tr>
-<tr>
-<td><a href="https://adamtornhill.substack.com/p/practices-i-abandoned-with-agents" rel="noopener noreferrer">Practices I Abandoned with Agents</a></td>
-<td>Author&#39;s own post</td>
-<td>Yes, but it is not evidence</td>
-</tr>
-<tr>
-<td><a href="https://adamtornhill.substack.com/p/controlling-the-uncertainty-machine" rel="noopener noreferrer">Controlling the Uncertainty Machine</a></td>
-<td>Author&#39;s own post</td>
-<td>Yes, but it is not evidence</td>
-</tr>
-</tbody></table>
+<div class="table"><table>
+<thead><tr><th>Source</th><th>Type</th><th>Does it support the author</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.faros.ai/research/ai-acceleration-whiplash" rel="noopener noreferrer">AI Engineering Report by Faros</a></td><td data-label="Type">Vendor data</td><td data-label="Does it support the author">Yes, on the public summary page</td></tr>
+<tr><td><a href="https://adamtornhill.substack.com/p/practices-i-abandoned-with-agents" rel="noopener noreferrer">Practices I Abandoned with Agents</a></td><td data-label="Type">Author&#39;s own post</td><td data-label="Does it support the author">Yes, but it is not evidence</td></tr>
+<tr><td><a href="https://adamtornhill.substack.com/p/controlling-the-uncertainty-machine" rel="noopener noreferrer">Controlling the Uncertainty Machine</a></td><td data-label="Type">Author&#39;s own post</td><td data-label="Does it support the author">Yes, but it is not evidence</td></tr>
+</tbody>
+</table></div>
 <p>I opened all three substantive sources. Faros does report a fivefold median review time and pull requests that are 51% larger. The full report sits behind a contact form, so I could not check its method. Faros sells engineering analytics, and its data shows correlation with AI use, not proof of cause.</p>
 <h2>The author and their interest</h2>
 <p><strong>Fact:</strong> Adam Tornhill founded CodeScene, which sells code analysis, and the article says so early on. <strong>Fact:</strong> The article recommends code health checks through the company&#39;s own product. <strong>Fact:</strong> Tornhill is a <a href="https://arxiv.org/abs/2601.02200" rel="noopener noreferrer">co-author of the study</a> that links the company&#39;s metric to better AI results. <strong>Circumstantial:</strong> The article names no competing quality tools beyond a general mention of linters. I found no sign of a hidden interest, because the article states the main one openly.</p>

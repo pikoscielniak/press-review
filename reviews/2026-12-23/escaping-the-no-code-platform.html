@@ -41,69 +41,29 @@ flowchart TD
 <h2>What follows from it</h2>
 <p>The author advises managers to teach engineers how to direct several agents at once. Teams should turn old incident reports into automatic checks and separate human work from agent work. She warns that going faster is not a strategy, because someone still has to choose what matters.</p>
 <h2>Do the claims hold up</h2>
-<table>
-<thead>
-<tr>
-<th>Claim</th>
-<th>Verdict</th>
-<th>Independent source</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>A new platform in four months with two engineers</td>
-<td>Unconfirmed</td>
-<td>Not found</td>
-</tr>
-<tr>
-<td>Meta&#39;s code grew far faster than its user-facing changes</td>
-<td>Confirmed</td>
-<td><a href="https://www.reuters.com/investigations/mark-zuckerberg-had-bold-plan-replace-meta-staff-with-ai-heres-how-it-imploded-2026-08-26/" rel="noopener noreferrer">Reuters investigation</a></td>
-</tr>
-<tr>
-<td>Written rules alone do not control agents</td>
-<td>Partly</td>
-<td><a href="https://arxiv.org/abs/2603.17973" rel="noopener noreferrer">TDAD study</a></td>
-</tr>
-<tr>
-<td>About a third of output should be guardrails</td>
-<td>Opinion</td>
-<td>Not applicable</td>
-</tr>
-<tr>
-<td>Output was still up in September</td>
-<td>Misleading</td>
-<td>The article&#39;s own chart</td>
-</tr>
-</tbody></table>
+<div class="table"><table>
+<thead><tr><th>Claim</th><th>Verdict</th><th>Independent source</th></tr></thead>
+<tbody>
+<tr><td>A new platform in four months with two engineers</td><td data-label="Verdict">Unconfirmed</td><td data-label="Independent source">Not found</td></tr>
+<tr><td>Meta&#39;s code grew far faster than its user-facing changes</td><td data-label="Verdict">Confirmed</td><td data-label="Independent source"><a href="https://www.reuters.com/investigations/mark-zuckerberg-had-bold-plan-replace-meta-staff-with-ai-heres-how-it-imploded-2026-08-26/" rel="noopener noreferrer">Reuters investigation</a></td></tr>
+<tr><td>Written rules alone do not control agents</td><td data-label="Verdict">Partly</td><td data-label="Independent source"><a href="https://arxiv.org/abs/2603.17973" rel="noopener noreferrer">TDAD study</a></td></tr>
+<tr><td>About a third of output should be guardrails</td><td data-label="Verdict">Opinion</td><td data-label="Independent source">Not applicable</td></tr>
+<tr><td>Output was still up in September</td><td data-label="Verdict">Misleading</td><td data-label="Independent source">The article&#39;s own chart</td></tr>
+</tbody>
+</table></div>
 <p><strong>Four months.</strong> The author is open about the wider picture. Stabilizing the old platform took from December to April, and an intern helped for six weeks. No outside source describes the project.</p>
 <p><strong>Written rules.</strong> One small study found that procedural instructions alone made agents break more tests. Concrete information about the affected tests helped. It used small open models, so it supports the idea only in part.</p>
 <p><strong>A third.</strong> The chart shows guardrails at 23% in June, 31% in July, 30% in August and 36% in September. This describes what one team did. It does not show that a third is the best share.</p>
 <p><strong>September output.</strong> Merged pull requests rose from 603 to 779. Features fell from 29% to 16% of them, which is a drop from about 175 to about 125. Fixes made up 38%. More output therefore did not mean more features that month, although the author does say that most of the work was maintenance. She also reports only one urgent fix after a release in September, compared with about ten in August.</p>
 <h2>The article&#39;s sources</h2>
-<table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Type</th>
-<th>Does it support the author</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/" rel="noopener noreferrer">Dan Shapiro on the dark factory</a></td>
-<td>Commentary</td>
-<td>Partly, because his version has no people in it</td>
-</tr>
-<tr>
-<td><a href="https://www.reuters.com/investigations/mark-zuckerberg-had-bold-plan-replace-meta-staff-with-ai-heres-how-it-imploded-2026-08-26/" rel="noopener noreferrer">Reuters on Meta</a></td>
-<td>Investigative journalism</td>
-<td>Yes, all four figures match</td>
-</tr>
-<tr>
-<td>Charts of Twill&#39;s pull requests and guardrails</td>
-<td>The company&#39;s own data</td>
-<td>Yes, but they cannot be checked</td>
-</tr>
-</tbody></table>
+<div class="table"><table>
+<thead><tr><th>Source</th><th>Type</th><th>Does it support the author</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/" rel="noopener noreferrer">Dan Shapiro on the dark factory</a></td><td data-label="Type">Commentary</td><td data-label="Does it support the author">Partly, because his version has no people in it</td></tr>
+<tr><td><a href="https://www.reuters.com/investigations/mark-zuckerberg-had-bold-plan-replace-meta-staff-with-ai-heres-how-it-imploded-2026-08-26/" rel="noopener noreferrer">Reuters on Meta</a></td><td data-label="Type">Investigative journalism</td><td data-label="Does it support the author">Yes, all four figures match</td></tr>
+<tr><td>Charts of Twill&#39;s pull requests and guardrails</td><td data-label="Type">The company&#39;s own data</td><td data-label="Does it support the author">Yes, but they cannot be checked</td></tr>
+</tbody>
+</table></div>
 <p>I opened 2 of the 3 substantive linked sources. I did not check the third, a LinkedIn post by Twill&#39;s chief executive. Reuters based its figures on internal Meta posts, so they are not audited data. Shapiro describes a factory where people are neither needed nor welcome, while this team keeps people responsible for releases and database changes.</p>
 <h2>The author and her interest</h2>
 <p><strong>Fact:</strong> Cate Huston is a <a href="https://leaddev.com/community/cate-huston" rel="noopener noreferrer">part-time chief technology officer at Twill</a>, and the article makes her role there clear. <strong>Fact:</strong> She co-founded DRI Your Career, whose <a href="https://driyourcareer.com/navigating-the-ai-shift" rel="noopener noreferrer">$499 course on the shift to AI</a> is advertised below the article. <strong>Fact:</strong> The article mentions that she applied the same method to that company&#39;s platform. <strong>Circumstantial:</strong> The conclusion that managers are well suited to the AI era also fits the audience of her courses. I found no sign of sponsorship by an AI vendor.</p>

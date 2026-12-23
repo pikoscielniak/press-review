@@ -31,11 +31,25 @@ a { color: var(--link); }
 .reviews > li { padding: 1rem 0; border-top: 1px solid var(--line); }
 .reviews > li > a { font-size: 1.1875rem; font-weight: 600; }
 
-.table, article { overflow-x: auto; }
+.table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { background: var(--shade); }
 
 pre { overflow-x: auto; padding: 1rem; background: var(--shade); }
-pre.mermaid { background: none; text-align: center; }
+pre.mermaid { padding: 0; background: none; text-align: center; }
 blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--line); }
+
+@media (max-width: 40rem) {
+  main { padding-top: 1rem; }
+  h1 { font-size: 1.625rem; }
+  h2 { font-size: 1.3125rem; }
+  ul, ol { padding-left: 1.25rem; }
+
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { margin-bottom: 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; overflow: hidden; }
+  td { border-bottom: 0; overflow-wrap: anywhere; }
+  td:first-child { background: var(--shade); font-weight: 600; }
+  td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.875rem; }
+}
