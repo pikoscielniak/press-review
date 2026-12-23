@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1f2328, #e6e6e6);
+  --muted: light-dark(#59636e, #a0a8b0);
+  --background: light-dark(#ffffff, #16181b);
+  --line: light-dark(#d1d9e0, #3a4048);
+  --shade: light-dark(#f4f6f8, #22262b);
+  --link: light-dark(#0b57b7, #7db4ff);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+h2 { margin-top: 2.25rem; }
+a { color: var(--link); }
+.details { margin: 0.25rem 0; color: var(--muted); font-size: 0.9375rem; }
+
+.reviews { padding: 0; list-style: none; }
+.reviews > li { padding: 1rem 0; border-top: 1px solid var(--line); }
+.reviews > li > a { font-size: 1.1875rem; font-weight: 600; }
+
+.table, article { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--shade); }
+
+pre { overflow-x: auto; padding: 1rem; background: var(--shade); }
+pre.mermaid { background: none; text-align: center; }
+blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--line); }

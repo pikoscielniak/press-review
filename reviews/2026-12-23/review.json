@@ -1,0 +1,34 @@
+{
+  "articles": [
+    {
+      "slug": "tales-of-an-old-programmer",
+      "title": "Tales of an Old Programmer in a Changing Software Field",
+      "url": "https://adamtornhill.substack.com/p/tales-of-an-old-programmer-in-a-changing",
+      "author": "Adam Tornhill",
+      "publication": "Code for Humans and Machines",
+      "publishedOn": "2026-10-21",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "working-with-clay",
+      "title": "Working with clay",
+      "url": "https://brittany-ellich.offprint.app/a/3mypjxxufes23-working-with-clay",
+      "author": "Brittany Ellich",
+      "publication": "Brittany Ellich",
+      "publishedOn": "2026-10-25",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    },
+    {
+      "slug": "escaping-the-no-code-platform",
+      "title": "Escaping the No-Code Platform by Building a Software Factory",
+      "url": "https://cate.blog/2026/10/27/escaping-the-no-code-platform-by-building-a-software-factory/",
+      "author": "Cate Huston",
+      "publication": "Accidentally in Code",
+      "publishedOn": "2026-10-27",
+      "summarizedOn": "2026-12-23",
+      "language": "en"
+    }
+  ]
+}

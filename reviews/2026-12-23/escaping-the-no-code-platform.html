@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escaping the No-Code Platform by Building a Software Factory</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+<nav><a href="../../index.html">All press reviews</a> / <a href="index.html">Press review of 23 December 2026</a></nav>
+<h1 lang="en">Escaping the No-Code Platform by Building a Software Factory</h1>
+<p class="details">Cate Huston, Accidentally in Code</p>
+<p class="details">Article date: <time datetime="2026-10-27">27 October 2026</time>. Summary date: <time datetime="2026-12-23">23 December 2026</time>. <a href="https://cate.blog/2026/10/27/escaping-the-no-code-platform-by-building-a-software-factory/" rel="noopener noreferrer">cate.blog</a></p>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Two engineers, one of them part-time, replaced a startup&#39;s no-code platform in four months by surrounding AI agents with strict automatic checks.</p>
+<h2>Credibility at a glance</h2>
+<p><strong>Medium.</strong> The article gives unusually detailed data and quotes its main outside source correctly, but almost every key number comes from the author&#39;s own company and cannot be checked.</p>
+<h2>How the software factory works</h2>
+<p>A pull request is a proposed code change. A guardrail is any measure that prevents problems.</p>
+<pre class="mermaid">%%{init: {&quot;themeVariables&quot;: {&quot;fontSize&quot;: &quot;22px&quot;}}}%%
+flowchart TD
+    A[Humans agree on a specification] --&gt; B[Orchestrator runs 3 to 5 pull requests at once]
+    B --&gt; C[Automatic checks and tests]
+    C --&gt; D[Merge queue: a separate agent reviews the work]
+    D --&gt;|not ready| B
+    D --&gt;|ready| E[Release check with human responsibility]
+    E --&gt; F[Users]
+    F --&gt;|a bug gets through| G[New guardrail against this whole class of bugs]
+    G --&gt; C</pre>
+<h2>Main claims</h2>
+<ul>
+<li>The team rebuilt the hiring marketplace Twill between April and 2 August 2026, about a month later than first planned.</li>
+<li>Written rules for agents are not enough. Tests appeared reliably only after an automatic check demanded them.</li>
+<li>About a third of all output should be guardrails.</li>
+<li>An agent that did not write the code reviews it more strictly than the agents that did.</li>
+<li>Every bug should lead to a measure that makes its whole class impossible. After prices appeared a hundred times too high, mixing dollars and cents became a compile error.</li>
+<li>Experience in running a team of more than 80 people transfers well to running agents.</li>
+</ul>
+<h2>What follows from it</h2>
+<p>The author advises managers to teach engineers how to direct several agents at once. Teams should turn old incident reports into automatic checks and separate human work from agent work. She warns that going faster is not a strategy, because someone still has to choose what matters.</p>
+<h2>Do the claims hold up</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Verdict</th>
+<th>Independent source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A new platform in four months with two engineers</td>
+<td>Unconfirmed</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Meta&#39;s code grew far faster than its user-facing changes</td>
+<td>Confirmed</td>
+<td><a href="https://www.reuters.com/investigations/mark-zuckerberg-had-bold-plan-replace-meta-staff-with-ai-heres-how-it-imploded-2026-08-26/" rel="noopener noreferrer">Reuters investigation</a></td>
+</tr>
+<tr>
+<td>Written rules alone do not control agents</td>
+<td>Partly</td>
+<td><a href="https://arxiv.org/abs/2603.17973" rel="noopener noreferrer">TDAD study</a></td>
+</tr>
+<tr>
+<td>About a third of output should be guardrails</td>
+<td>Opinion</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>Output was still up in September</td>
+<td>Misleading</td>
+<td>The article&#39;s own chart</td>
+</tr>
+</tbody></table>
+<p><strong>Four months.</strong> The author is open about the wider picture. Stabilizing the old platform took from December to April, and an intern helped for six weeks. No outside source describes the project.</p>
+<p><strong>Written rules.</strong> One small study found that procedural instructions alone made agents break more tests. Concrete information about the affected tests helped. It used small open models, so it supports the idea only in part.</p>
+<p><strong>A third.</strong> The chart shows guardrails at 23% in June, 31% in July, 30% in August and 36% in September. This describes what one team did. It does not show that a third is the best share.</p>
+<p><strong>September output.</strong> Merged pull requests rose from 603 to 779. Features fell from 29% to 16% of them, which is a drop from about 175 to about 125. Fixes made up 38%. More output therefore did not mean more features that month, although the author does say that most of the work was maintenance. She also reports only one urgent fix after a release in September, compared with about ten in August.</p>
+<h2>The article&#39;s sources</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Type</th>
+<th>Does it support the author</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/" rel="noopener noreferrer">Dan Shapiro on the dark factory</a></td>
+<td>Commentary</td>
+<td>Partly, because his version has no people in it</td>
+</tr>
+<tr>
+<td><a href="https://www.reuters.com/investigations/mark-zuckerberg-had-bold-plan-replace-meta-staff-with-ai-heres-how-it-imploded-2026-08-26/" rel="noopener noreferrer">Reuters on Meta</a></td>
+<td>Investigative journalism</td>
+<td>Yes, all four figures match</td>
+</tr>
+<tr>
+<td>Charts of Twill&#39;s pull requests and guardrails</td>
+<td>The company&#39;s own data</td>
+<td>Yes, but they cannot be checked</td>
+</tr>
+</tbody></table>
+<p>I opened 2 of the 3 substantive linked sources. I did not check the third, a LinkedIn post by Twill&#39;s chief executive. Reuters based its figures on internal Meta posts, so they are not audited data. Shapiro describes a factory where people are neither needed nor welcome, while this team keeps people responsible for releases and database changes.</p>
+<h2>The author and her interest</h2>
+<p><strong>Fact:</strong> Cate Huston is a <a href="https://leaddev.com/community/cate-huston" rel="noopener noreferrer">part-time chief technology officer at Twill</a>, and the article makes her role there clear. <strong>Fact:</strong> She co-founded DRI Your Career, whose <a href="https://driyourcareer.com/navigating-the-ai-shift" rel="noopener noreferrer">$499 course on the shift to AI</a> is advertised below the article. <strong>Fact:</strong> The article mentions that she applied the same method to that company&#39;s platform. <strong>Circumstantial:</strong> The conclusion that managers are well suited to the AI era also fits the audience of her courses. I found no sign of sponsorship by an AI vendor.</p>
+<h2>Critique</h2>
+<p>The strongest part is the concrete detail: dated examples show how one bug became a permanent, automatic protection. The weakest point is the lack of any comparison, so nobody can tell how much came from AI and how much from experience and a firm refusal of new features. The most important omission is money, because the article compares costs only as proportions and gives no amounts. The best counterargument is that a third of the work on guardrails and over a third on fixes may be the price of generating code so quickly. Rely on the article for its catalogue of guardrails, but test the speed, the cost and the one-third rule on your own project.</p>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script>mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });</script>
+</body>
+</html>
