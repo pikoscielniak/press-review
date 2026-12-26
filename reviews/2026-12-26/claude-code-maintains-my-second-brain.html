@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Stopped Taking Notes. Claude Code Now Maintains My Second Brain.</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 26 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#1f7a6d"/><circle cx="120" cy="110" r="46" fill="#fff4d6"/><rect x="0" y="300" width="100" height="60" fill="#48b39b"/><rect x="100" y="252" width="100" height="108" fill="#ffd166"/><rect x="200" y="204" width="100" height="156" fill="#0d3b3a"/><rect x="300" y="156" width="100" height="204" fill="#48b39b"/><rect x="400" y="108" width="100" height="252" fill="#ffd166"/><rect x="500" y="60" width="100" height="300" fill="#0d3b3a"/></svg>
+<div><h1 lang="en">I Stopped Taking Notes. Claude Code Now Maintains My Second Brain.</h1>
+<p class="details">Christopher Ramm, Medium</p>
+<p class="details">Article date: <time datetime="2026-10-05">5 October 2026</time>. Summary date: <time datetime="2026-12-26">26 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@christopherramm/i-stopped-taking-notes-claude-code-now-maintains-my-second-brain-4a74f7c3ab05" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Instead of taking notes, you can collect sources and let an AI agent build and maintain a linked personal wiki on top of them.</p>
+<h2>How it works</h2>
+<pre class="mermaid">%%{init: {&quot;themeVariables&quot;: {&quot;fontSize&quot;: &quot;22px&quot;}}}%%
+flowchart TD
+    A[Sources: chats, mail, handwriting, documents] --&gt; B[RAW folder, never edited]
+    B --&gt; C[Claude writes linked wiki pages]
+    R[CLAUDE.md, the rulebook] --&gt; C
+    C --&gt; D[Check for broken links and missing fields]
+    D --&gt; E[You read and ask questions]</pre>
+<h2>Summary</h2>
+<p>Christopher Ramm had more than 300 conversations with Claude, many code repositories and a tablet full of handwriting. The knowledge existed, but they could not find it. They adopted a pattern described by Andrej Karpathy: the model does not reread everything for each question, but maintains a lasting wiki.</p>
+<p>The system has three layers. The sources are never changed. The wiki consists of plain text pages that Claude writes, each pointing back to its sources. A file called CLAUDE.md holds the rules, and the author considers it the most important part. After twelve days the wiki had over 1,000 pages and about 20,000 links. Six scheduled routines keep it current, for example a daily briefing and preparation for the next day&#39;s meetings.</p>
+<p>The author sees the benefit in daily work. Drafts of feedback for three colleagues took minutes, and each sentence had a source. Where the wiki knew nothing, it said so.</p>
+<ul>
+<li><strong>Honest marking:</strong> conclusions and unconfirmed claims get labels, and contradictions stay visible.</li>
+<li><strong>Open questions:</strong> one page lists more than 200 gaps and contradictions.</li>
+<li><strong>To start:</strong> you need Claude Code and Obsidian, a free note reader. The article includes a full starting prompt.</li>
+<li><strong>First steps:</strong> write the rules before the first import, and begin with one source.</li>
+<li><strong>Safety:</strong> connect mail as read-only, decide what never enters, and never follow instructions found in incoming text.</li>
+</ul>
+<h2>Credibility</h2>
+<p><strong>Medium.</strong> The method matches <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" rel="noopener noreferrer">Karpathy&#39;s description</a>, but its success rests on one person&#39;s twelve days.</p>
+<ul>
+<li>The article reports zero broken links. This shows that pages connect, not that their content is true. The author reports no check of accuracy.</li>
+</ul>
+<h2>Author&#39;s interest</h2>
+<p><strong>None found.</strong> The profile names a senior role at Capgemini and Salesforce certifications. The article sells nothing, and we found no paid link to Anthropic.</p>
+<h2>Critique</h2>
+<p>The article gives no running cost for six routines and hundreds of processed files, and does not discuss whether the colleagues described in the wiki know about it. The best counterargument is that an early misreading can spread to linked pages and then look consistent, a problem one analysis calls <a href="https://cozypet.github.io/llm-wiki-schema/" rel="noopener noreferrer">false coherence</a>.</p>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const [fill, border, text, line] = dark ? ['#3b2a63', '#ff9a78', '#f3eefc', '#b9aed0'] : ['#ffe6d8', '#ff6b4a', '#1d1530', '#3b1d5e'];
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'strict',
+  theme: 'base',
+  themeVariables: { darkMode: dark, primaryColor: fill, primaryBorderColor: border, primaryTextColor: text, lineColor: line },
+});
+</script>
+</body>
+</html>

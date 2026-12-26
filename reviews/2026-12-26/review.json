@@ -1,0 +1,154 @@
+{
+  "articles": [
+    {
+      "slug": "openai-engineer-advice-to-developers",
+      "title": "I Spoke With an OpenAI Engineer. His Advice to Developers Surprised Me.",
+      "url": "https://medium.com/@gaddamnaveen192/i-spoke-with-an-openai-engineer-his-advice-to-developers-surprised-me-dd9ffa79cc92",
+      "author": "Gaddam.Naveen",
+      "publication": "Medium",
+      "publishedOn": "2026-12-11",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "torvalds-do-we-need-to-support-this",
+      "title": "Linus Torvalds Is Asking a Question More Software Engineers Should Be Asking: Do We Really Need to Support This?",
+      "url": "https://medium.com/@noahblogwriter2025/linus-torvalds-is-asking-a-question-more-software-engineers-should-be-asking-do-we-really-need-to-e58e553642cd",
+      "author": "Noah Byteforge",
+      "publication": "Level Up Coding",
+      "publishedOn": "2026-12-16",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "ai-honeymoon-is-over",
+      "title": "The AI Honeymoon Is Over — and it’s Doomsday for Big Tech",
+      "url": "https://medium.com/@jproco/the-ai-honeymoon-is-over-and-its-doomsday-for-big-tech-f90ead9da7fb",
+      "author": "Joe Procopio",
+      "publication": "Entrepreneurship Handbook",
+      "publishedOn": "2026-12-21",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "five-new-claude-features",
+      "title": "Anthropic Just Shipped 5 MASSIVE Claude Features",
+      "url": "https://medium.com/@101/anthropic-just-shipped-5-massive-claude-features-3351ea79c77b",
+      "author": "Nick Babich",
+      "publication": "UX Planet",
+      "publishedOn": "2026-12-21",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "netflix-ontology-driven-observability",
+      "title": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale",
+      "url": "https://medium.com/@netflixtechblog/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf",
+      "author": "Prasanna Vijayanathan, Renzo Sanchez-Silva",
+      "publication": "Netflix TechBlog",
+      "publishedOn": "2026-10-16",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "response-to-correction-and-ego",
+      "title": "One Tiny Response Tells You a Lot About Someone’s Ego",
+      "url": "https://medium.com/@TobiasCharles/one-tiny-response-tells-you-a-lot-about-someones-ego-e6bc92cf1805",
+      "author": "Tobias Charles",
+      "publication": "Medium",
+      "publishedOn": "2026-11-25",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "rubiks-cube-without-algorithms",
+      "title": "How to Solve a Rubik’s Cube Without Memorizing Algorithms: Even a Kid Can Understand",
+      "url": "https://medium.com/@philo2018/how-to-solve-a-rubiks-cube-without-memorizing-algorithms-even-a-kid-can-understand-ea5808d653ee",
+      "author": "Philo Li",
+      "publication": "Medium",
+      "publishedOn": "2026-07-09",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "ai-services-instead-of-ai-apps",
+      "title": "F*ck Building AI Apps. This Is the Only AI Business I’d Start in 2027.",
+      "url": "https://medium.com/@nikhilvarma07/f-ck-building-ai-apps-this-is-the-only-ai-business-id-start-in-2027-091e8acbf58d",
+      "author": "Nikhil Varma",
+      "publication": "Level Up Coding",
+      "publishedOn": "2026-12-15",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "i-used-git-wrong-for-years",
+      "title": "I Used Git Wrong for Years",
+      "url": "https://medium.com/@rupalsinghal/i-used-git-wrong-for-years-634cb758ac9e",
+      "author": "Rupal Singhal",
+      "publication": "Medium",
+      "publishedOn": "2026-09-18",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "eight-autism-signs-diagnosed-at-43",
+      "title": "8 Autism Signs I Didn’t Recognise Until I Was Diagnosed at 43",
+      "url": "https://medium.com/@karlfrederick/8-autism-signs-i-didnt-recognise-until-i-was-diagnosed-at-43-36b5f7851d5d",
+      "author": "Karl Frederick",
+      "publication": "Invisible Illness",
+      "publishedOn": "2026-08-31",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "five-signs-ai-worsens-your-codebase",
+      "title": "5 Uncomfortable Signs AI Is Making Your Codebase Worse",
+      "url": "https://medium.com/@codetune/5-uncomfortable-signs-ai-is-making-your-codebase-worse-9fee566ded3a",
+      "author": "CodeTune",
+      "publication": "Skill Stuff",
+      "publishedOn": "2026-12-16",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "claude-code-maintains-my-second-brain",
+      "title": "I Stopped Taking Notes. Claude Code Now Maintains My Second Brain.",
+      "url": "https://medium.com/@christopherramm/i-stopped-taking-notes-claude-code-now-maintains-my-second-brain-4a74f7c3ab05",
+      "author": "Christopher Ramm",
+      "publication": "Medium",
+      "publishedOn": "2026-10-05",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "duckdb-threatens-cloud-warehouses",
+      "title": "DuckDB is threatening BigQuery, Snowflake, Databricks, and Redshift",
+      "url": "https://medium.com/@vutrinh274/duckdb-is-threatening-bigquery-snowflake-databricks-and-redshift-f3ed330342c3",
+      "author": "Vu Trinh",
+      "publication": "Data Engineer Things",
+      "publishedOn": "2026-12-17",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "future-of-dotnet-five-changes",
+      "title": "The Future of .NET Development: 5 Major Changes Every Developer Should Understand Before 2027",
+      "url": "https://medium.com/@bharat.chandera/the-future-of-net-development-5-major-changes-every-developer-should-understand-before-2027-fd9f3a137199",
+      "author": "Bharat Chandera",
+      "publication": "Coding Nexus",
+      "publishedOn": "2026-11-05",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "slug": "ai-productivity-argument-is-over",
+      "title": "The AI Productivity Argument Is Over",
+      "url": "https://medium.com/@jproco/the-ai-productivity-argument-is-over-069529612fd7",
+      "author": "Joe Procopio",
+      "publication": "Entrepreneurship Handbook",
+      "publishedOn": "2026-07-20",
+      "summarizedOn": "2026-12-26",
+      "language": "en"
+    }
+  ]
+}

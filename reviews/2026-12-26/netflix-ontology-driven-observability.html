@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 26 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#7a3fc4"/><circle cx="130" cy="100" r="52" fill="#f6ecff"/><path d="M0 360C80 180 190 300 280 190S470 40 600 130V360Z" fill="#b98cf0"/><path d="M0 360C120 270 210 350 320 270S500 180 600 240V360Z" fill="#5fe0c0"/></svg>
+<div><h1 lang="en">Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale</h1>
+<p class="details">Prasanna Vijayanathan, Renzo Sanchez-Silva, Netflix TechBlog</p>
+<p class="details">Article date: <time datetime="2026-10-16">16 October 2026</time>. Summary date: <time datetime="2026-12-26">26 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@netflixtechblog/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Netflix argues that finding the cause of an outage is slow mainly because its tools disagree about what things are called, and that a shared, machine-readable vocabulary fixes this.</p>
+<h2>How it works</h2>
+<pre class="mermaid">%%{init: {&quot;themeVariables&quot;: {&quot;fontSize&quot;: &quot;22px&quot;}}}%%
+flowchart TD
+    A[Metrics, logs, alerts, deployments, chat] --&gt; B[Enrichers turn noisy input into typed facts]
+    B --&gt; C[Rules and software catalog reject invalid facts]
+    C --&gt; D[Knowledge graph]
+    D --&gt; E[Correlation engine proposes causes with a confidence score]
+    E --&gt; F[An engineer or agent checks the evidence]
+    F --&gt; D</pre>
+<h2>Summary</h2>
+<p>The authors start with a typical fault: the home screen takes 1.5 seconds longer to load. Fixing it takes about four hours. Most of that time goes into rebuilding connections that the tools already know. One system calls a thing an application, another a service, a third a cluster. A person has to carry the translation in their head.</p>
+<p>Netflix therefore built an ontology, which is a formal list of types, properties and allowed relationships. Every fact is a triple, such as &quot;api-gateway, owned by, Team Bedrock&quot;. One query can now answer a question that used to need three tools. Small programs called enrichers turn telemetry and incident chats into such facts. Language models may be used, but their output must fit the permitted types. The authors say this makes the resulting graph deterministic, even though each step is not.</p>
+<p>A correlation engine then reads thirteen kinds of signals and proposes chains of cause and effect. It works within a ten-minute window and drops anything below 0.6 confidence. An internal system of AI agents, AutoRCA, uses the graph to rank possible causes.</p>
+<ul>
+<li><strong>Scale:</strong> more than 2 billion requests a day and over 38 million log events per second.</li>
+<li><strong>Identity first:</strong> each application is checked against a catalog of about 49,000 entries.</li>
+<li><strong>Technology:</strong> open W3C standards (RDF, OWL, SHACL, SPARQL) on Netflix&#39;s own graph database.</li>
+<li><strong>Advice:</strong> treat the ontology as code, keep humans as approvers, and record human reasoning alongside telemetry.</li>
+<li><strong>Limits:</strong> the ranked causes are sometimes wrong, and engineers still write the fix.</li>
+<li><strong>Plans:</strong> automatic diagnosis, then automatic repair.</li>
+</ul>
+<h2>Credibility</h2>
+<p><strong>Medium.</strong> The design is detailed and plausible, but all evidence comes from Netflix itself.</p>
+<ul>
+<li>The article says the graph absorbs an hour or two of work per investigation. It gives no measurements before and after.</li>
+<li>It calls the output deterministic. The type rules guarantee a valid format, not a true fact.</li>
+</ul>
+<h2>Author&#39;s interest</h2>
+<p><strong>Yes, disclosed.</strong> Netflix engineers describe their own system on the company&#39;s blog, which also serves its reputation as an employer. They sell nothing here, and the graph database is internal.</p>
+<h2>Critique</h2>
+<p>The article does not say what it costs to build and maintain twelve domains and dozens of enrichers, which matters to any smaller company. The best counterargument is that finding root causes remains hard for AI even with good data: on the <a href="https://microsoft.github.io/OpenRCA" rel="noopener noreferrer">OpenRCA benchmark</a> the best original result solved about 11% of cases.</p>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const [fill, border, text, line] = dark ? ['#3b2a63', '#ff9a78', '#f3eefc', '#b9aed0'] : ['#ffe6d8', '#ff6b4a', '#1d1530', '#3b1d5e'];
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'strict',
+  theme: 'base',
+  themeVariables: { darkMode: dark, primaryColor: fill, primaryBorderColor: border, primaryTextColor: text, lineColor: line },
+});
+</script>
+</body>
+</html>

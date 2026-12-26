@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Used Git Wrong for Years</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 26 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#ffc53d"/><circle cx="300" cy="180" r="260" fill="none" stroke="#ff9f45" stroke-width="22"/><circle cx="300" cy="180" r="195" fill="none" stroke="#fff8e1" stroke-width="22"/><circle cx="300" cy="180" r="130" fill="none" stroke="#4a1942" stroke-width="22"/><circle cx="300" cy="180" r="62" fill="#f0508a"/><circle cx="116" cy="116" r="34" fill="#f0508a"/><circle cx="430" cy="180" r="26" fill="#fff8e1"/><circle cx="484" cy="364" r="40" fill="#4a1942"/></svg>
+<div><h1 lang="en">I Used Git Wrong for Years</h1>
+<p class="details">Rupal Singhal, Medium</p>
+<p class="details">Article date: <time datetime="2026-09-18">18 September 2026</time>. Summary date: <time datetime="2026-12-26">26 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@rupalsinghal/i-used-git-wrong-for-years-634cb758ac9e" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Being good at Git means understanding the state of your repository and the history you want to leave, not knowing more commands.</p>
+<h2>Which command undoes what</h2>
+<div class="table"><table>
+<thead><tr><th>Goal</th><th>Command</th><th>Changes history?</th></tr></thead>
+<tbody>
+<tr><td>Undo a local commit</td><td data-label="Command"><code>git reset --soft HEAD~1</code></td><td data-label="Changes history?">Yes</td></tr>
+<tr><td>Undo a shared commit</td><td data-label="Command"><code>git revert &lt;commit&gt;</code></td><td data-label="Changes history?">Only adds to it</td></tr>
+<tr><td>Find a lost commit</td><td data-label="Command"><code>git reflog</code></td><td data-label="Changes history?">No</td></tr>
+</tbody>
+</table></div>
+<h2>Summary</h2>
+<p>For years Rupal Singhal used Git as a save button. They ran <code>git add .</code>, wrote messages such as &quot;final fix&quot;, and used <code>git reset --hard</code> when something broke. Senior colleagues treated Git as a system for managing change. History is part of the product, because someone will need to understand it months later.</p>
+<p>Most of the advice follows from one distinction. Your local history can be messy, and you may rewrite it freely before sharing. Shared history needs care, because other people&#39;s work depends on it. So the author suggests cleaning up local commits with <code>git rebase -i</code>, and undoing shared ones with <code>git revert</code>.</p>
+<ul>
+<li><strong>Commits:</strong> each should be one meaningful change with a message that says what and why.</li>
+<li><strong>Staging:</strong> choose files deliberately, or use <code>git add -p</code> to pick parts of a file. This keeps out secrets and debug logs.</li>
+<li><strong>Merge or rebase:</strong> neither is always better. Decide what history the team wants to preserve.</li>
+<li><strong>Branches and pull requests:</strong> keep them small and explain the reason and the tests.</li>
+<li><strong>Updating:</strong> run <code>git fetch</code> and look at the changes before you integrate them.</li>
+<li><strong>Investigating:</strong> use <code>git blame</code>, <code>git log --grep</code> and <code>git bisect</code>, which finds the faulty commit by binary search.</li>
+<li><strong>Protection:</strong> enforce rules on the main branch instead of relying on discipline.</li>
+<li><strong>Warning:</strong> a clean, linear history is not automatically a useful one.</li>
+</ul>
+<h2>Credibility</h2>
+<p><strong>High.</strong> The advice agrees with Git&#39;s documentation. The article mentions Git and GitHub guidance but links to neither, so readers must find it themselves.</p>
+<h2>Author&#39;s interest</h2>
+<p><strong>Yes, disclosed.</strong> The article closes with an offer to build products for clients. This has no bearing on the Git advice, which promotes no tool or course.</p>
+<h2>Critique</h2>
+<p>The section on <code>git reflog</code> leaves out its limits: it cannot bring back changes you never committed, and entries for unreachable commits <a href="https://git-scm.com/docs/git-gc" rel="noopener noreferrer">expire after 30 days by default</a>. The best counterargument is that a team that squashes every pull request into one commit gets a readable history anyway, so polishing local commits may be wasted effort there.</p>
+</article>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linus Torvalds Is Asking a Question More Software Engineers Should Be Asking: Do We Really Need to Support This?</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 26 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#1f7a6d"/><path d="M20 360V210a170 170 0 0 1 340 0V360Z" fill="#0d3b3a"/><path d="M65 360V210a125 125 0 0 1 250 0V360Z" fill="#48b39b"/><path d="M110 360V210a80 80 0 0 1 160 0V360Z" fill="#fff4d6"/><path d="M350 360V210a110 110 0 0 1 220 0V360Z" fill="#ffd166"/><path d="M400 360V210a60 60 0 0 1 120 0V360Z" fill="#0d3b3a"/><circle cx="500" cy="60" r="30" fill="#fff4d6"/></svg>
+<div><h1 lang="en">Linus Torvalds Is Asking a Question More Software Engineers Should Be Asking: Do We Really Need to Support This?</h1>
+<p class="details">Noah Byteforge, Level Up Coding</p>
+<p class="details">Article date: <time datetime="2026-12-16">16 December 2026</time>. Summary date: <time datetime="2026-12-26">26 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@noahblogwriter2025/linus-torvalds-is-asking-a-question-more-software-engineers-should-be-asking-do-we-really-need-to-e58e553642cd" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>Before fixing or adding unusual behaviour, engineers should ask whether the system needs to support it at all, because every exception becomes someone else&#39;s long-term burden.</p>
+<h2>Summary</h2>
+<p>The article starts from a dispute on the Linux kernel mailing list on December 11. Linus Torvalds accepted fixes for listing files with extremely long names, but doubted that Linux should allow such names. They proposed a system-wide limit of 1 KB for a single file or directory name. Kernel developer Bernd Schubert objected with a real case. Their former employer, DDN, had to turn Amazon S3 object names into file names, and escaping special characters can triple a 1,024-byte name.</p>
+<p>The author uses this to describe a common pattern. Someone finds a problem with an odd behaviour, an engineer fixes it, and the next one fixes another problem. Each patch is correct, yet nobody questions the original decision. The team that approves an exception gets the benefit. The teams that maintain the system later pay for it in testing, database changes and API contracts.</p>
+<p>The author does not conclude that unusual needs should be refused. The better question is where the complexity should live: in the shared platform, or in the one integration that needs it.</p>
+<ul>
+<li>Most Linux filesystems limit names to 255 bytes, but the kernel&#39;s common file layer does not generally enforce this.</li>
+<li>The 1 KB limit leaves room for Windows names, which can grow when converted to UTF-8.</li>
+<li>Schubert tested long names without failures, but admitted that their own earlier limit could have been stricter.</li>
+<li>A feature that works in one layer may still break backup tools, file managers or older clients.</li>
+<li>The limit is still only a proposal.</li>
+</ul>
+<h2>Credibility</h2>
+<p><strong>High.</strong> The account of the kernel discussion agrees with <a href="https://fosswire.org/news/torvalds-proposes-1kb-vfs-path-component-limit-after-fuse-lo" rel="noopener noreferrer">independent coverage</a>, although the article does not link to the thread. The enterprise application in the middle is an invented illustration, not evidence.</p>
+<h2>Author&#39;s interest</h2>
+<p><strong>None found.</strong> The article promotes no product, course or newsletter, and we found no link between the author and the companies mentioned.</p>
+<h2>Critique</h2>
+<p>The article offers no way to decide in practice, such as counting affected users or estimating the maintenance cost of an exception. The best counterargument is that a late limit also breaks things: once a paying customer depends on long names, removing them moves the cost to that customer rather than eliminating it.</p>
+</article>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Solve a Rubik’s Cube Without Memorizing Algorithms: Even a Kid Can Understand</title>
+<link rel="stylesheet" href="../../style.css?v=9b0b818c">
+</head>
+<body>
+<header>
+<a class="site-name" href="../../index.html">Press reviews</a>
+<nav><a href="index.html">Press review of 26 December 2026</a></nav>
+</header>
+<main>
+<div class="opening">
+<svg class="cover" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#1f7a6d"/><path d="M0 0h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M240 120h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M240 0h120a120 120 0 0 1-120 120Z" fill="#ffd166"/><path d="M480 120h-120a120 120 0 0 1 120-120Z" fill="#48b39b"/><path d="M480 0h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M120 240h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M120 120h120a120 120 0 0 1-120 120Z" fill="#ffd166"/><path d="M360 240h-120a120 120 0 0 1 120-120Z" fill="#48b39b"/><path d="M360 120h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M600 240h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M0 240h120a120 120 0 0 1-120 120Z" fill="#ffd166"/><path d="M240 360h-120a120 120 0 0 1 120-120Z" fill="#48b39b"/><path d="M240 240h120a120 120 0 0 1-120 120Z" fill="#fff4d6"/><path d="M480 360h-120a120 120 0 0 1 120-120Z" fill="#0d3b3a"/><path d="M480 240h120a120 120 0 0 1-120 120Z" fill="#ffd166"/></svg>
+<div><h1 lang="en">How to Solve a Rubik’s Cube Without Memorizing Algorithms: Even a Kid Can Understand</h1>
+<p class="details">Philo Li, Medium</p>
+<p class="details">Article date: <time datetime="2026-07-09">9 July 2026</time>. Summary date: <time datetime="2026-12-26">26 December 2026</time>.</p>
+<p><a class="button" href="https://medium.com/@philo2018/how-to-solve-a-rubiks-cube-without-memorizing-algorithms-even-a-kid-can-understand-ea5808d653ee" rel="noopener noreferrer">Original on medium.com</a></p></div>
+</div>
+<article lang="en">
+<h2>In one sentence</h2>
+<p>You can solve a Rubik&#39;s Cube by understanding one idea, moving a few pieces and then undoing the disturbance, instead of memorising dozens of move sequences.</p>
+<h2>The solving order</h2>
+<pre class="mermaid">%%{init: {&quot;themeVariables&quot;: {&quot;fontSize&quot;: &quot;22px&quot;}}}%%
+flowchart TD
+    A[Fix the viewing position] --&gt; B[Build the left and right bridges]
+    B --&gt; C[Turn the top corners yellow side up]
+    C --&gt; D[Put the top corners in the right places]
+    D --&gt; E[Solve the last six edges]</pre>
+<h2>Summary</h2>
+<p>Popular methods ask beginners to learn long lists of sequences. CFOP, the best-known speed method, has over 100. Philo Li proposes learning why the sequences work.</p>
+<p>The key idea is the commutator: do A, do B, undo A, undo B. The author compares it to a lift. A person walks in, the lift goes up, the person walks out, and the lift returns. The lift is back where it was, but the person has moved. On the cube, the simplest example is <code>R U R&#39; U&#39;</code>. Here R is the right face, U is the top face, and the apostrophe means anticlockwise. M is the middle layer.</p>
+<ol>
+<li><strong>Fix the position.</strong> Hold the cube with green in front, yellow on top and red on the left. Keep it that way.</li>
+<li><strong>Build two bridges.</strong> Make a 1×2×3 block on the left, then one on the right. When you need space, move the left block aside and put it back afterwards.</li>
+<li><strong>Orient the top corners.</strong> <code>R U&#39; L&#39; U R&#39; U&#39; L U</code> cycles three corners. Repeat it, or its mirror image, until all four show yellow on top.</li>
+<li><strong>Place the top corners.</strong> <code>R U2 R&#39; U&#39; R U2 L&#39; U R&#39; U&#39; L</code> swaps the two corners on the right. Use it until the side colours match.</li>
+<li><strong>Solve the last six edges.</strong> Use only M and U moves. First turn every edge the right way with <code>M&#39; U M</code>. Then place the red and orange side edges, and finally the blue and green ones with <code>M&#39; U2 M</code>.</li>
+</ol>
+<ul>
+<li>The cube has about 4.3 × 10¹⁹ states.</li>
+<li>The author expects beginners to get below 90 seconds with a little practice.</li>
+<li>Competitive speed still requires long, rigorous training.</li>
+</ul>
+<h2>Credibility</h2>
+<p><strong>High.</strong> We simulated the main sequences, and they do what the solution needs. Three details are off.</p>
+<ul>
+<li>The promise of not memorising &quot;a single algorithm&quot; is too strong. Steps 3 and 4 use fixed sequences of 8 and 11 moves.</li>
+<li>The split of the corner sequence into A and B is wrong. It works with A = <code>R</code> and B = <code>U&#39; L&#39; U</code>.</li>
+<li>The last link to the scrambled cube omits a D move, so it shows a different scramble.</li>
+</ul>
+<h2>Author&#39;s interest</h2>
+<p><strong>Yes, disclosed.</strong> The article links to the author&#39;s own free online cube and says who made it. We found nothing for sale.</p>
+<h2>Critique</h2>
+<p>The hardest part for a beginner, building the right bridge without breaking the left one, gets only a few lines and one worked example. The best counterargument is that a layer-by-layer method with a handful of memorised sequences may bring a first success sooner, and understanding can come later.</p>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const [fill, border, text, line] = dark ? ['#3b2a63', '#ff9a78', '#f3eefc', '#b9aed0'] : ['#ffe6d8', '#ff6b4a', '#1d1530', '#3b1d5e'];
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'strict',
+  theme: 'base',
+  themeVariables: { darkMode: dark, primaryColor: fill, primaryBorderColor: border, primaryTextColor: text, lineColor: line },
+});
+</script>
+</body>
+</html>
